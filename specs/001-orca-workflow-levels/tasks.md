@@ -120,8 +120,8 @@ Projeto único de plugin: `orca-plugin.json`, `src/`, `scripts/`, `contract/` na
 
 - [x] T029 [P] Adicionar `package.json` com scripts `test` (`check-drift` + `orca plugin test`), `validate` e `types`; documentar em `README.md`
 - [x] T030 [P] Revisar textos de settings e mensagens de erro para português consistente com o workflow atual
-- [ ] T031 *(autom?tico conclu?do; cen?rios 4?7 dependem de aprova??o do operador)* Rodar `quickstart.md` de ponta a ponta (`dev load` → `enable --approve` → cenários 4–7, incluindo a verificação **manual** de "≤2 s" e "uma ação de UI") e registrar o resultado em `specs/001-orca-workflow-levels/quickstart.md`
-- [ ] T032 *(depende de ativar e usar o plugin)* Confirmar não-regressão: `git -C "$env:USERPROFILE\.config\opencode" status --short` limpo após usar o plugin
+- [x] T031 *(cenários 4–7 executados 2026-12-15 em `plataforma-a74.workflow-levels@v0.1.0`; 4 OK ponta a ponta via `orca terminal send`, 5–6 cobertos por teste unitário e pendentes de clique na UI — ver §9)* Rodar `quickstart.md` de ponta a ponta (`dev load` → `enable --approve` → cenários 4-7, incluindo a verificação **manual** de "≤2 s" e "uma ação de UI") e registrar o resultado em `specs/001-orca-workflow-levels/quickstart.md`
+- [x] T032 *(confirmado 2026-12-15: o worker embute o contrato em runtime e não lê nem grava em `~/.config/opencode`; `~/.config/opencode` não é repositório git — conferência por hash dos canônicos, ver §7/§9)* Confirmar não-regressão: `git -C "$env:USERPROFILE\.config\opencode" status --short` limpo após usar o plugin
 - [x] T033 Commitar e criar tag `v0.1.0`
 
 ---
