@@ -82,6 +82,34 @@ npm test                    # check-drift + orca plugin test .
 `scripts/check-drift.mjs` sai com código 1 e aponta a primeira linha divergente quando a cópia não
 coincide com o canônico. Sem canônico no ambiente (CI), ele avisa e não falha.
 
+## Instalação por outros usuários
+
+Publicado em `github.com/Plataforma-A74/workflow-levels` (tópico `orca-plugin`, listado em
+<https://orca.dev/plugins/plataforma-a74/workflow-levels>). O publisher é derivado do dono do
+repositório, então a chave instalada é `plataforma-a74.workflow-levels`.
+
+```powershell
+orca plugin install Plataforma-A74/workflow-levels          # tag vX.Y.Z mais nova, fixada no commit
+orca plugin install Plataforma-A74/workflow-levels@v0.1.0   # versão fixa
+orca plugin install git@github.com:Plataforma-A74/workflow-levels.git --ref v0.1.0  # clone privado
+orca plugin install C:\caminho\para\workflow-levels         # pasta (ou --environment para host remoto)
+```
+
+A primeira execução responde `approval_required` (exit `3`): o `trusted-worker` só roda com
+consentimento explícito, e o comando de reexecução com `--approve ap1-…` vem na própria mensagem.
+O fingerprint é amarrado a plugin, versão, arquivos e acessos — qualquer mudança de código pede
+nova aprovação.
+
+**Requisitos do usuário:** Orca ≥ 1.4.259 (por `terminal.list`), plugins ligados no host, e agentes
+lançados pelo próprio Orca (o hook só vê prompts que o Orca submete). Node não precisa estar
+instalado: o worker roda no processo Node do Orca e o contrato vai embutido — nada é lido de
+`~/.config/opencode` em runtime e o plugin não usa rede.
+
+**Ressalva:** o texto normativo embutido descreve o workflow do OpenCode (`speckit.*`). Quem instala
+recebe o gate, o indicador e a auditoria, mas o conteúdo pressupõe esse fluxo. O `check-drift` roda
+só em desenvolvimento; numa cópia publicada, o `sha256` no cabeçalho do texto injetado é o que
+permite conferir a origem.
+
 ## Ativação
 
 ```powershell
