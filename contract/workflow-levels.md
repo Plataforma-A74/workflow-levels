@@ -1,6 +1,4 @@
 <!-- workflow-levels:v1 -->
-<!-- sources: ~/.config/opencode/instructions/workflow-decision.md; ~/.config/opencode/AGENTS.md -->
-<!-- generatedAt: 2026-12-15T03:20:28.640Z -->
 <!-- sha256: 01e9645448d466ca2bab7b6ceaf39b4baf42c54e1fca8a20fd00e9d5b179182f -->
 
 # Níveis de execução (cópia verificável)

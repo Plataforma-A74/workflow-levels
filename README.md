@@ -48,7 +48,7 @@ na sessão errada. O relatório pode ser consultado sem agente em foco.
 
 ## Restrição por projeto
 
-`projects` aceita um glob por linha (`C:/repos/AnaliseAI`, `C:/repos/**`, `**/cliente-*`).
+`projects` aceita um glob por linha (`**/my-project`, `**/client-*`).
 Vazio atende todos. Com restrição preenchida:
 
 - o path do workspace vem de `workspace.list` + `terminal.list` (mapa terminal→workspace);
@@ -93,7 +93,7 @@ repositório, então a chave instalada é `plataforma-a74.workflow-levels`.
 orca plugin install Plataforma-A74/workflow-levels          # tag vX.Y.Z mais nova, fixada no commit
 orca plugin install Plataforma-A74/workflow-levels@v0.1.0   # versão fixa
 orca plugin install git@github.com:Plataforma-A74/workflow-levels.git --ref v0.1.0  # clone privado
-orca plugin install C:\caminho\para\workflow-levels         # pasta (ou --environment para host remoto)
+orca plugin install <plugin-dir>                               # pasta (ou --environment para host remoto)
 ```
 
 A primeira execução responde `approval_required` (exit `3`): o `trusted-worker` só roda com

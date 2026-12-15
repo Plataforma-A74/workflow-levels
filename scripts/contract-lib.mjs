@@ -58,11 +58,9 @@ export function buildBody(decisionMarkdown, agentsMarkdown) {
 }
 
 /** Arquivo contract/workflow-levels.md completo (cabeçalho + corpo). */
-export function buildContractFile(body, generatedAt = new Date().toISOString()) {
+export function buildContractFile(body) {
   return [
     MARKER,
-    `<!-- sources: ~/.config/opencode/${SOURCE_DECISION}; ~/.config/opencode/${SOURCE_AGENTS} -->`,
-    `<!-- generatedAt: ${generatedAt} -->`,
     `<!-- sha256: ${sha256(body.trimEnd())} -->`,
     '',
     body,
@@ -72,7 +70,7 @@ export function buildContractFile(body, generatedAt = new Date().toISOString()) 
 
 /** Constante embarcada que o worker usa em runtime (o worker não lê arquivos). */
 export function buildContractModule(body) {
-  const text = buildContractFile(body, 'generated')
+  const text = buildContractFile(body)
   return [
     '// Gerado por scripts/sync-contract.mjs a partir dos arquivos canônicos.',
     '// Não edite à mão: rode `node scripts/sync-contract.mjs`.',

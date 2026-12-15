@@ -12,10 +12,10 @@ type HostOptions = {
 const WORKSPACE = {
   id: 'w1',
   kind: 'worktree' as const,
-  name: 'AnaliseAI',
-  project: 'AnaliseAI',
+  name: 'workspace',
+  project: 'project',
   projectId: 'p1',
-  path: 'C:/repos/AnaliseAI',
+  path: 'project',
   branch: 'main',
   hostId: 'local' as const
 }
@@ -44,7 +44,7 @@ function hostFor(options: HostOptions = {}) {
       'workspace.readContext': {
         workspaceId: 'w1',
         branch: 'main',
-        displayName: 'AnaliseAI',
+        displayName: 'project',
         terminals: [{ id: 't1', title: 'agente' }]
       },
       ...(options.results ?? {})
@@ -209,7 +209,7 @@ test('workspace.changed recalcula o indicador', async () => {
     context: {
       workspaceId: 'w1',
       branch: 'main',
-      displayName: 'AnaliseAI',
+      displayName: 'project',
       terminals: [{ id: 't1', title: 'agente' }]
     }
   })

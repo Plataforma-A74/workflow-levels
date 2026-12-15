@@ -12,7 +12,7 @@
 
 - **[P]**: paralelizável (arquivos diferentes, sem dependência pendente)
 - **[Story]**: US1, US2, US3
-- Caminhos a partir da raiz de `C:\Users\DevMaster\source\repos\orca-workflow-levels`
+- Caminhos relativos à raiz do repositório (`.`)
 
 ## Path Conventions
 

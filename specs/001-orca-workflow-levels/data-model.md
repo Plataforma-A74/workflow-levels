@@ -55,9 +55,7 @@ Só existem registros de dispatches que o plugin **observou**. Sessões que o pl
 
 | Campo (cabeçalho) | Regra |
 |---|---|
-| `sources` | caminhos canônicos (`instructions/workflow-decision.md`, `AGENTS.md`) |
-| `generatedAt` | data ISO da geração |
-| `hash` | SHA-256 do corpo, recalculado por `scripts/check-drift.mjs` |
+| `sha256` | hash do corpo, recalculado por `scripts/check-drift.mjs` |
 | marcador | `<!-- workflow-levels:v1 -->` no início, usado para não reinjetar contrato em retry |
 
 ## Relatório (visão derivada, não persistida)
