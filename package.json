@@ -1,0 +1,18 @@
+{
+  "name": "orca-workflow-levels",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plugin Orca que injeta o contrato de níveis de execução nos dispatches e audita a adesão.",
+  "license": "MIT",
+  "scripts": {
+    "types": "orca plugin types .",
+    "validate": "orca plugin validate . --json",
+    "check": "npx tsc -p .",
+    "sync:contract": "node scripts/sync-contract.mjs",
+    "check:drift": "node scripts/check-drift.mjs",
+    "test": "node scripts/check-drift.mjs && orca plugin test ."
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

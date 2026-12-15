@@ -1,0 +1,108 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "workflow-levels",
+  "name": "Workflow Levels",
+  "version": "0.1.0",
+  "description": "Injeta o contrato de níveis de execução (1/2/3) nos dispatches do Orca, registra a declaração por sessão e audita a adesão.",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "main": "src/worker.ts",
+  "pluginApi": 1,
+  "capabilities": [
+    { "kind": "settings:own" },
+    { "kind": "storage:own" },
+    { "kind": "workspace:read" },
+    { "kind": "agent:read" },
+    { "kind": "notifications:show" }
+  ],
+  "contributes": {
+    "hooks": [
+      {
+        "event": "agent.prompt.before",
+        "onError": "pass"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      },
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "enforcement",
+        "title": "Modo de operação",
+        "description": "Desligado não injeta nem registra. Consultivo injeta o contrato e nunca recusa. Bloqueante recusa dispatch de orquestração ou lançamento sem declaração de nível.",
+        "type": "string",
+        "enum": ["off", "advisory", "blocking"],
+        "enumLabels": ["Desligado", "Consultivo", "Bloqueante"],
+        "default": "advisory"
+      },
+      {
+        "key": "defaultLevel",
+        "title": "Nível padrão (sugestão)",
+        "description": "Nível sugerido no contrato injetado e no tooltip do indicador. Nunca conta como declaração nem libera o bloqueio.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3,
+        "default": 1
+      },
+      {
+        "key": "projects",
+        "title": "Projetos atendidos",
+        "description": "Um glob por linha (ex.: C:/repos/AnaliseAI). Vazio atende todos os projetos. Com restrição, dispatch de terminal que não pertence a um projeto conhecido não é atendido.",
+        "type": "string",
+        "multiline": true,
+        "default": ""
+      },
+      {
+        "key": "notifyOnDeny",
+        "title": "Notificar recusas e falhas",
+        "description": "Mostra notificação de desktop quando um dispatch é recusado ou quando o plugin falha durante um dispatch.",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "level",
+        "text": "N?",
+        "tone": "neutral",
+        "tooltip": "Nível de execução da sessão em foco",
+        "command": "workflow.relatorio"
+      }
+    ],
+    "commands": [
+      {
+        "id": "workflow.nivel.1",
+        "title": "Workflow: definir nível 1 nesta sessão",
+        "when": "workspace"
+      },
+      {
+        "id": "workflow.nivel.2",
+        "title": "Workflow: definir nível 2 nesta sessão",
+        "when": "workspace"
+      },
+      {
+        "id": "workflow.nivel.3",
+        "title": "Workflow: definir nível 3 nesta sessão",
+        "when": "workspace"
+      },
+      {
+        "id": "workflow.nivel.limpar",
+        "title": "Workflow: limpar nível desta sessão",
+        "when": "workspace"
+      },
+      {
+        "id": "workflow.relatorio",
+        "title": "Workflow: relatório de adesão",
+        "when": "workspace"
+      }
+    ]
+  }
+}
