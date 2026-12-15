@@ -23,7 +23,7 @@ Campos obrigatórios, com os valores exatos da v0.1:
 - `hooks`: exatamente uma entrada, `{ "event": "agent.prompt.before", "onError": "pass" }`.
 - `settings`: `enforcement` (enum `off|advisory|blocking`, default `advisory`), `defaultLevel` (integer 1–3, default `1`), `projects` (string multilinha, default vazio), `notifyOnDeny` (boolean, default `true` — vale para dispatch negado e para falha do worker).
 - `statusBarItems`: exatamente `{ "id": "level", "text": "N?", "tone": "neutral", "command": "workflow.relatorio" }`.
-- `commands`: `workflow.nivel.1`, `workflow.nivel.2`, `workflow.nivel.3`, `workflow.nivel.limpar`, `workflow.relatorio` — todos `when: "workspace"`.
+- `commands`: `workflow.nivel.1`, `workflow.nivel.2`, `workflow.nivel.3`, `workflow.nivel.limpar`, `workflow.relatorio` — todos `when: "global"`, para permanecerem visíveis na paleta mesmo sem workspace ativo.
 - `events`: `{ "on": "workspace.changed" }` (workspace/terminais em foco) e `{ "on": "agent.status.changed" }` (mantém o mapa terminal→workspace e o indicador atualizados sem polling).
 
 Sem `panels`, `customEditors`, `mcpServers`, `keybindings` na v0.1.
@@ -51,8 +51,8 @@ O handler decide **sem `await`** antes do retorno; dados vêm do cache hidratado
 | Comando | Efeito | Falha |
 |---|---|---|
 | `workflow.nivel.1/2/3` | grava nível na sessão do agente em foco, `origin: "operator"` | sem agente em foco: texto pedindo foco em um terminal |
-| `workflow.nivel.limpar` | remove o nível da sessão em foco | idem |
-| `workflow.relatorio` | imprime o relatório agregado dos últimos 30 dias | idem |
+| `workflow.nivel.limpar` | remove o nível da sessão em foco | sem agente em foco: texto pedindo foco em um terminal |
+| `workflow.relatorio` | imprime o relatório agregado dos últimos 30 dias, sem depender de agente em foco | falha ao consultar dados: mensagem de erro do worker |
 
 Todos respondem com texto (o Orca exibe o retorno de `commands.register`).
 

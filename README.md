@@ -38,8 +38,9 @@ como declaração nem libera o bloqueio.
 - `Workflow: relatório de adesão` — texto com janelas de 14 e 30 dias, proporção sem declaração,
   distribuição de níveis, dispatches sem workspace e sessões sem evento observado.
 
-Comandos são `when: workspace`; sem agente em foco eles respondem pedindo para focar um terminal,
-em vez de gravar na sessão errada.
+Os comandos ficam disponíveis globalmente na paleta, mesmo sem workspace ativo. Definir ou limpar
+um nível exige um agente em foco; sem ele, o comando pede para focar um terminal em vez de gravar
+na sessão errada. O relatório pode ser consultado sem agente em foco.
 
 ## Indicador
 

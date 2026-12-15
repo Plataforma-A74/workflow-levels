@@ -3,7 +3,7 @@
   "execution": "trusted-worker",
   "id": "workflow-levels",
   "name": "Workflow Levels",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Injeta o contrato de níveis de execução (1/2/3) nos dispatches do Orca, registra a declaração por sessão e audita a adesão.",
   "license": "MIT",
   "engines": {
@@ -81,27 +81,27 @@
       {
         "id": "workflow.nivel.1",
         "title": "Workflow: definir nível 1 nesta sessão",
-        "when": "workspace"
+        "when": "global"
       },
       {
         "id": "workflow.nivel.2",
         "title": "Workflow: definir nível 2 nesta sessão",
-        "when": "workspace"
+        "when": "global"
       },
       {
         "id": "workflow.nivel.3",
         "title": "Workflow: definir nível 3 nesta sessão",
-        "when": "workspace"
+        "when": "global"
       },
       {
         "id": "workflow.nivel.limpar",
         "title": "Workflow: limpar nível desta sessão",
-        "when": "workspace"
+        "when": "global"
       },
       {
         "id": "workflow.relatorio",
         "title": "Workflow: relatório de adesão",
-        "when": "workspace"
+        "when": "global"
       }
     ]
   }

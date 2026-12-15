@@ -1,6 +1,6 @@
 {
   "name": "orca-workflow-levels",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Plugin Orca que injeta o contrato de níveis de execução nos dispatches e audita a adesão.",
   "license": "MIT",

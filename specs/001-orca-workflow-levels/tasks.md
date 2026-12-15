@@ -123,6 +123,7 @@ Projeto único de plugin: `orca-plugin.json`, `src/`, `scripts/`, `contract/` na
 - [x] T031 *(cenários 4–7 executados 2026-12-15 em `plataforma-a74.workflow-levels@v0.1.0`; 4 OK ponta a ponta via `orca terminal send`, 5–6 cobertos por teste unitário e pendentes de clique na UI — ver §9)* Rodar `quickstart.md` de ponta a ponta (`dev load` → `enable --approve` → cenários 4-7, incluindo a verificação **manual** de "≤2 s" e "uma ação de UI") e registrar o resultado em `specs/001-orca-workflow-levels/quickstart.md`
 - [x] T032 *(confirmado 2026-12-15: o worker embute o contrato em runtime e não lê nem grava em `~/.config/opencode`; `~/.config/opencode` não é repositório git — conferência por hash dos canônicos, ver §7/§9)* Confirmar não-regressão: `git -C "$env:USERPROFILE\.config\opencode" status --short` limpo após usar o plugin
 - [x] T033 Commitar e criar tag `v0.1.0`
+- [ ] T034 *(código, contrato e README ajustados; `npm test`, `npm run validate` e `npm run check` OK; falta conferir a paleta sem workspace ativo na UI)* Corrigir os comandos de paleta para `when: "global"` e validar disponibilidade sem workspace ativo
 
 ---
 
