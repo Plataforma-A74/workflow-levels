@@ -99,6 +99,36 @@ Esperado: item de status bar some, comandos saem da paleta, dispatch volta ao no
 | 1. `node scripts/sync-contract.mjs` + `check-drift` | OK — 112 linhas, hash `01e96454…` |
 | 2. `orca plugin test .` | OK — **30 testes, 30 passando**, 5 arquivos |
 | 2b. `npx tsc -p .` | OK — sem erros |
-| 3. `orca plugin dev load` | `approval_required` — fingerprint `ap1-6d65eb5f…`; consentimento pendente |
-| 4–6. injeção, indicador, relatório | **pendente** — exige aprovação e um dispatch real |
-| 7. não-regressão | pendente da ativação; `~/.config/opencode` não é repositório git, use os hashes acima |
+| 3. Instalação | `plataforma-a74.workflow-levels@v0.1.0` — Git, tag, commit `1008e13`, fingerprint `ap1-49ab067b…`; aprovado e `running` |
+| 4. Injeção (US1) | OK **ponta a ponta** via `orca terminal send` (ver detalhe abaixo) |
+| 5. Indicador + paleta (US2) | **parcial** — commands e item de barra registrados e `saveLevel` provado no storage; atualização visual via paleta/barra exige clique na UI |
+| 6. Relatório (US3) | **coberto por teste unitário** (`report.test.ts`); invocação `workflow.relatorio` exige paleta (UI) |
+| 7. não-regressão | `~/.config/opencode` não é repositório git; conferir por hash dos canônicos antes/depois de usar o plugin |
+
+### Caminho real do hook (descoberta importante)
+
+`agent.prompt.before` **não dispara** em chat, em `agent launch --prompt` em terminal (entregue como
+contexto inicial, "handed-to-terminal") nem em dispatch de orquestração (entregue como **mailbox** que
+o agente puxa com `orca orchestration check`). Ele **dispara** quando um prompt é submetido a um
+agente em terminal por `orca terminal send`. Reproduzido em produção:
+
+```powershell
+orca agent launch --agent opencode2 --surface terminal --json       # pegar o handle
+orca terminal send --terminal <handle> --text "tarefa sem nível" --enter   # → injected
+orca terminal send --terminal <handle> --text "Nível 2 — confirme" --enter # → pass, declared 2
+```
+
+`storage.json` do plugin passou a conter `dispatch.log` com `[injected(declared:null), pass(declared:2)]`
+e `level:<terminal>` = `{level:2, origin:"agent"}`. O texto do contrato apareceu anexado no prompt do
+agente no terminal.
+
+**Consequência de design**: o modo `blocking` atua nos `inputKind` `orchestration`/`launch`, mas no CLI
+atual o dispatch de orquestração segue por mailbox (o agente puxa o brief) e não gera esse `inputKind`.
+O caminho de submissão direta que dispara o hook observado foi `driving` (`terminal send`). Isso limita
+a superfície prática do bloqueio de orquestração via CLI; revalidar a hipótese quando o Orca entregar
+dispatch por submissão direta (orchestration nativo em outra versão).
+
+### Pendências
+
+- Cenários 5 e 6 dependem de **UI** (clique na barra `N?`/na paleta). Cobertura por teste unitário
+  concluída; a prova visual fica para quando você operar a UI.
