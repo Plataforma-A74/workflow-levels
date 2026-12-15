@@ -14,8 +14,16 @@ function bodyOf(text: string): string {
 
 test('o contrato embarcado começa com o marcador esperado', () => {
   assert.equal(CONTRACT_TEXT.split('\n')[0], CONTRACT_MARKER)
-  assert.match(CONTRACT_TEXT, /<!-- sources: .*workflow-decision\.md/)
+  assert.doesNotMatch(CONTRACT_TEXT, /^<!-- (?:sources|generatedAt):/m)
   assert.match(CONTRACT_TEXT, /<!-- sha256: [0-9a-f]{64} -->/)
+})
+
+test('o cabeçalho mantém somente marcador e hash, seguido do corpo', () => {
+  const lines = CONTRACT_TEXT.split('\n')
+  assert.equal(lines[0], CONTRACT_MARKER)
+  assert.match(lines[1], /^<!-- sha256: [0-9a-f]{64} -->$/)
+  assert.equal(lines[2], '')
+  assert.equal(bodyOf(CONTRACT_TEXT).startsWith('# Níveis de execução (cópia verificável)'), true)
 })
 
 test('o hash embarcado corresponde ao corpo do contrato', async () => {

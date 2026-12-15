@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import {
   CONTRACT_PATH,
+  MARKER,
   TS_PATH,
   buildBody,
   buildContractModule,
@@ -49,6 +50,12 @@ async function main() {
     fail(`${CONTRACT_PATH} não existe; rode node scripts/sync-contract.mjs`)
   } else {
     const { hash, body } = splitContractFile(contractText)
+    if (!contractText.startsWith(`${MARKER}\n`)) {
+      fail(`${CONTRACT_PATH}: marcador do cabeçalho não confere`)
+    }
+    if (/^<!-- (?:sources|generatedAt):/m.test(contractText)) {
+      fail(`${CONTRACT_PATH}: metadados sources/generatedAt não são permitidos`)
+    }
     if (hash !== expectedHash) {
       fail(`${CONTRACT_PATH}: hash do cabeçalho não confere com o canônico`)
     }

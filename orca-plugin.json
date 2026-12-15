@@ -55,7 +55,7 @@
       {
         "key": "projects",
         "title": "Projetos atendidos",
-        "description": "Um glob por linha (ex.: C:/repos/AnaliseAI). Vazio atende todos os projetos. Com restrição, dispatch de terminal que não pertence a um projeto conhecido não é atendido.",
+        "description": "Um glob por linha (ex.: **/my-project). Vazio atende todos os projetos. Com restrição, dispatch de terminal que não pertence a um projeto conhecido não é atendido.",
         "type": "string",
         "multiline": true,
         "default": ""
